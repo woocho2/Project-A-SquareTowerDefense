@@ -84,7 +84,6 @@ namespace SquareTD.EditorTools
                 if (buttons.Any(button => button == null || button.View == null)) return;
                 if (step == 2)
                 {
-                    SynergyBoard.TestAutoUse = false;
                     s_result = new ProbeResult { synergyTowers = buttons.Length };
                     foreach (SynergySkillButton button in buttons)
                     {

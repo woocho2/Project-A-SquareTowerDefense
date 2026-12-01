@@ -15,8 +15,7 @@ namespace SquareTD
             public int Uses;
         }
 
-        public static bool TestAutoUse { get; set; }
-        public static bool AutoUse => TestAutoUse || SimulationRunner.IsOn;
+        public static bool AutoUse => SimulationRunner.IsOn;
 
         private readonly BoardManager m_board;
         private readonly List<Entry> m_entries = new List<Entry>();

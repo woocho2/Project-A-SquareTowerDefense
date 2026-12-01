@@ -78,15 +78,14 @@ namespace SquareTD.EditorTools
                     s_testInput.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
                     s_testInput.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
                     InputSystem.settings = s_testInput; InputSystem.EnableDevice(Keyboard.current);
-                    foreach (DebugCheat cheat in Object.FindObjectsByType<DebugCheat>()) cheat.enabled = false;
-                    Check(Object.FindObjectsByType<GameplayShortcuts>().Length == 1, "개발자 도구를 꺼도 정식 단축키 1개 활성");
+                    Check(Object.FindObjectsByType<GameplayShortcuts>().Length == 1, "정식 단축키 컴포넌트 1개 활성");
                     CurrencyManager.Instance.AddGold(10000); s_gold = CurrencyManager.Instance.Gold; s_build = TowerManager.Instance.BuildCount; s_xp = TowerManager.Instance.ColorLevels.Xp;
                     s_effects = Object.FindAnyObjectByType<GlobalEffectsPanel>(); Check(s_effects != null && s_effects.StateText.Contains("초월") && s_effects.StateText.Contains("침식"), "왼쪽 상단 기본 공용 카운트 표시");
                     Press(Key.D, 2); return;
                 }
                 if (step == 2)
                 {
-                    File.WriteAllText(Folder + "/input-state.txt", $"Build={TowerManager.Instance.BuildCount}, Expected={s_build + 1}, Gold={CurrencyManager.Instance.Gold}, ExpectedGold={s_gold - TowerManager.FixedBuildCost}, keyboard={Keyboard.current.enabled}, D={Keyboard.current.dKey.isPressed}, Focus={Application.isFocused}, Capture={GameplayShortcuts.InputCaptured?.Invoke()}, State={TurnManager.Instance.Current.Name}");
+                    File.WriteAllText(Folder + "/input-state.txt", $"Build={TowerManager.Instance.BuildCount}, Expected={s_build + 1}, Gold={CurrencyManager.Instance.Gold}, ExpectedGold={s_gold - TowerManager.FixedBuildCost}, keyboard={Keyboard.current.enabled}, D={Keyboard.current.dKey.isPressed}, Focus={Application.isFocused}, State={TurnManager.Instance.Current.Name}");
                     Release(); Check(TowerManager.Instance.BuildCount == s_build + 1 && CurrencyManager.Instance.Gold == s_gold - TowerManager.FixedBuildCost, "D 실제 키 입력으로 타워 1기 생성·비용 차감");
                     s_tower = BoardManager.Instance.GetBoardAndBenchTowers().Single(); s_slot = s_tower.SlotIndex; Press(Key.F, 3); return;
                 }
@@ -117,11 +116,6 @@ namespace SquareTD.EditorTools
                 if (step == 7)
                 {
                     Release(); Check(TowerManager.Instance.BuildCount == s_build, "옵션·일시정지 중 D 차단"); UIManager.Instance.CloseOptionPanel();
-                    GameplayShortcuts.InputCaptured = () => true; Press(Key.F, 8); return;
-                }
-                if (step == 8)
-                {
-                    Release(); Check(TowerManager.Instance.ColorLevels.Xp == s_xp + BalanceTables.XpPerPurchase, "개발자 ID 입력 중 정식 단축키 차단"); GameplayShortcuts.InputCaptured = null;
                     var root = new GameObject("VerificationInput", typeof(RectTransform), typeof(Image)); root.SetActive(false); root.transform.SetParent(Object.FindAnyObjectByType<GameInfoPanel>().transform, false);
                     s_input = root.AddComponent<TMP_InputField>(); s_input.textViewport = (RectTransform)root.transform; var text = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI)); text.transform.SetParent(root.transform, false); s_input.textComponent = text.GetComponent<TextMeshProUGUI>(); s_input.textComponent.font = Resources.Load<TMP_FontAsset>("Fonts & Materials/NotoSansKR-Black SDF");
                     root.SetActive(true); s_input.Select(); s_input.ActivateInputField(); Next(9, .6); return;
@@ -209,7 +203,7 @@ namespace SquareTD.EditorTools
         }
         private static void Finish()
         {
-            Release(); GameplayShortcuts.InputCaptured = null;
+            Release();
             if (s_originalInput != null) InputSystem.settings = s_originalInput;
             if (s_testInput != null) Object.Destroy(s_testInput);
             if (SessionState.GetBool(KeyName + ".listenerCaptured", false)) AudioListener.volume = SessionState.GetFloat(KeyName + ".listener", 1);

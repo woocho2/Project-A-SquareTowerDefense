@@ -35,7 +35,6 @@ namespace SquareTD
             ApplyLimits(values);
             if (state.BossEffects.AttackCountPenalty > 0)
                 values[(int)StatType.AttackCount] = Mathf.Max(1, values[(int)StatType.AttackCount]);
-            ApplyShowcaseOverride(values);
 
             return new TowerFinalStats(values, baseValues, level, sources);
         }
@@ -110,17 +109,6 @@ namespace SquareTD
             int attackCount = Mathf.Max(1, Mathf.RoundToInt(values[(int)StatType.AttackCount]));
             values[(int)StatType.Power] *= attackCount;
             values[(int)StatType.AttackCount] = 1f;
-        }
-
-        public static bool ShowcaseOverride { get; set; }
-        public const int ShowcaseAction = 1;
-        public const int ShowcaseRange = 5;
-
-        private static void ApplyShowcaseOverride(float[] values)
-        {
-            if (!ShowcaseOverride) return;
-            values[(int)StatType.MaxAction] = ShowcaseAction;
-            values[(int)StatType.Range] = ShowcaseRange;
         }
 
         private static void ApplyLimits(float[] values)

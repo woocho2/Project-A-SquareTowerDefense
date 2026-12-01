@@ -190,7 +190,7 @@ namespace SquareTD.EditorTools
             var background = new GameObject("Yggdrasil", typeof(RectTransform), typeof(RawImage), typeof(AspectRatioFitter));
             background.transform.SetParent(root.transform, false);
             Stretch((RectTransform)background.transform);
-            Texture2D texture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/4. Asset/1. BackGround/BG_Title_Ragnarok 1.png");
+            Texture2D texture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/4. Asset/1. BackGround/BG_Title_Ragnarok.png");
             RawImage raw = background.GetComponent<RawImage>();
             raw.texture = texture; raw.color = new Color(.40f, .46f, .64f, 1); raw.raycastTarget = false;
             AspectRatioFitter fit = background.GetComponent<AspectRatioFitter>();
